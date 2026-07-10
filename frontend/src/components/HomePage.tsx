@@ -1,0 +1,156 @@
+﻿"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ChannelBreakdown } from "@/components/ChannelBreakdown";
+import { DetailTable } from "@/components/DetailTable";
+import { InsightPanel } from "@/components/InsightPanel";
+import { KpiSummaryCards } from "@/components/KpiSummaryCards";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { PeriodFilter } from "@/components/PeriodFilter";
+import { TrendChart } from "@/components/TrendChart";
+import { getChannels, getDashboard, getDetails } from "@/lib/api";
+import { t } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale-context";
+import { getDeltaPercent, metricsFromDashboard } from "@/lib/kpi-display";
+import type { DashboardFilters, DashboardResponse, DetailResponse, PeriodPreset } from "@/lib/types";
+
+function buildDateRange(period: PeriodPreset): Pick<DashboardFilters, "startDate" | "endDate"> {
+  const end = new Date();
+  const start = new Date();
+  start.setDate(end.getDate() - period + 1);
+
+  return {
+    startDate: start.toISOString().slice(0, 10),
+    endDate: end.toISOString().slice(0, 10),
+  };
+}
+
+export function HomePage() {
+  const { locale } = useLocale();
+  const [period, setPeriod] = useState<PeriodPreset>(30);
+  const [channel, setChannel] = useState<string | undefined>(undefined);
+
+  const [dashboard, setDashboard] = useState<DashboardResponse | null>(null);
+  const [details, setDetails] = useState<DetailResponse | null>(null);
+  const [channelOptions, setChannelOptions] = useState<string[]>([]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const filters = useMemo<DashboardFilters>(() => {
+    const range = buildDateRange(period);
+    return { ...range, channel };
+  }, [period, channel]);
+
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const [dashboardData, detailsData, channels] = await Promise.all([
+        getDashboard(filters),
+        getDetails(filters),
+        getChannels(),
+      ]);
+
+      setDashboard(dashboardData);
+      setDetails(detailsData);
+      setChannelOptions(channels);
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Unknown error");
+    } finally {
+      setLoading(false);
+    }
+  }, [filters]);
+
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
+
+  useEffect(() => {
+    document.title = t(locale, "title");
+  }, [locale]);
+
+  const isEmpty =
+    !loading &&
+    !error &&
+    dashboard !== null &&
+    dashboard.trend.length === 0 &&
+    dashboard.kpis.current.leads === 0;
+
+  const kpiHint = useMemo(() => {
+    if (!dashboard) return undefined;
+
+    const metrics = metricsFromDashboard(dashboard.kpis);
+    const paid = dashboard.channelBreakdown.find((item) => item.channel === "paid");
+    const leadsDelta = getDeltaPercent(metrics.leads.current, metrics.leads.previous);
+
+    if (!paid) return undefined;
+
+    if (locale === "ja") {
+      return `Paid チャネル: リード ${paid.leads}件。全体リードは前期間比 ${Math.abs(leadsDelta * 100).toFixed(1)}% ${leadsDelta >= 0 ? "増" : "減"} — 広告費効率を確認してください。`;
+    }
+
+    return `Paid channel: ${paid.leads} leads. Overall leads ${Math.abs(leadsDelta * 100).toFixed(1)}% ${leadsDelta >= 0 ? "up" : "down"} vs prior period — review spend efficiency.`;
+  }, [dashboard, locale]);
+
+  return (
+    <main className="dashboardRoot">
+      <header className="dashboardHeader">
+        <div>
+          <h1>{t(locale, "title")}</h1>
+          <p>{t(locale, "subtitle")}</p>
+        </div>
+        <div className="headerActions">
+          <button type="button" className="mini" onClick={() => void loadData()}>
+            {t(locale, "refresh")}
+          </button>
+          <LanguageToggle />
+        </div>
+      </header>
+
+      <PeriodFilter
+        selectedPeriod={period}
+        onPeriodChange={setPeriod}
+        channels={channelOptions}
+        selectedChannel={channel}
+        onChannelChange={setChannel}
+      />
+
+      {loading ? (
+        <section className="panel statePanel">
+          <p>{t(locale, "loading")}</p>
+        </section>
+      ) : null}
+
+      {error ? (
+        <section className="panel statePanel error">
+          <h2>{t(locale, "errorTitle")}</h2>
+          <p>{t(locale, "errorBody")}</p>
+          <code>{error}</code>
+        </section>
+      ) : null}
+
+      {isEmpty ? (
+        <section className="panel statePanel">
+          <h2>{t(locale, "emptyTitle")}</h2>
+          <p>{t(locale, "emptyBody")}</p>
+        </section>
+      ) : null}
+
+      {!loading && !error && dashboard && !isEmpty ? (
+        <div className="analyticsGrid">
+          <KpiSummaryCards kpis={dashboard.kpis} />
+          <TrendChart points={dashboard.trend} />
+          <ChannelBreakdown
+            channels={dashboard.channelBreakdown}
+            activeChannel={channel}
+            onChannelSelect={setChannel}
+          />
+          <InsightPanel kpiHint={kpiHint} />
+          <DetailTable rows={details?.rows ?? []} />
+        </div>
+      ) : null}
+    </main>
+  );
+}
