@@ -7,9 +7,10 @@ import type { DashboardKPIResponse } from "@/lib/types";
 
 type KpiSummaryCardsProps = {
   kpis: DashboardKPIResponse;
+  showComparison?: boolean;
 };
 
-export function KpiSummaryCards({ kpis }: KpiSummaryCardsProps) {
+export function KpiSummaryCards({ kpis, showComparison = true }: KpiSummaryCardsProps) {
   const { locale } = useLocale();
   const normalized = metricsFromDashboard(kpis);
 
@@ -31,10 +32,10 @@ export function KpiSummaryCards({ kpis }: KpiSummaryCardsProps) {
           <article className="panel kpiCard" key={card.key}>
             <p className="label">{card.label}</p>
             <p className="kpiValue">{formatKpiValue(locale, card.key, metric.current)}</p>
-            <p className={`delta ${isPositive ? "positive" : "negative"}`}>
+            {showComparison && <p className={`delta ${isPositive ? "positive" : "negative"}`}>
               <span aria-hidden="true">{isPositive ? "▲" : "▼"}</span>
               {Math.abs(delta * 100).toFixed(1)}% {t(locale, "percentVsPrior")}
-            </p>
+            </p>}
           </article>
         );
       })}

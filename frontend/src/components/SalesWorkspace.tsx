@@ -71,7 +71,7 @@ export function SalesWorkspace() {
         <a href="/example-sales.csv" download>Download example CSV</a>
       </div>
       <p>UTF-8 · USD · one row per date and channel</p>
-      <code>date,channel,leads,qualified,won,revenue</code>
+      <code>date,<wbr/>channel,<wbr/>leads,<wbr/>qualified,<wbr/>won,<wbr/>revenue</code>
       <div role="status">{busy ? "Processing…" : status}</div>
       {saved.length > 0 && <h3>Saved in this browser</h3>}
       {saved.map(item => <div className="dataActions" key={item.id}>
@@ -95,7 +95,7 @@ export function SalesWorkspace() {
         })}>{savedFile ? "Saved" : "Save dataset"}</button>
       </div>
       <div className="analyticsGrid">
-        <KpiSummaryCards kpis={preview.summary.kpis} />
+        <KpiSummaryCards kpis={preview.summary.kpis} showComparison={false} />
         <TrendChart points={preview.summary.trend} />
         <ChannelBreakdown channels={preview.summary.channelBreakdown} activeChannel={query}
           onChannelSelect={value => setQuery(value ?? "")} />

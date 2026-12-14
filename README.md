@@ -14,7 +14,13 @@ Use fictional data only. On a cold start, wait for the service to wake up and re
 
 A portfolio demo by [Sekimosoft](https://sekimosoft.com) from the BizDXAI platform.
 
-**Status:** v1.0.0 — Synthetic data only, no API keys  
+**Status** · v2 · Synthetic data only, no API keys
+
+Open **CSV workspace** in English, download the example, import it and save the dataset.
+Reload the page, open the saved dataset and filter the detail rows by channel or ISO date.
+Export the matching rows or remove the dataset using Delete. KPI cards cover the full file.
+Use fictional records only. The demo API processes uploaded CSV files for calculations.
+IndexedDB stores saved files in the current browser profile. They do not sync between devices.
 **Repository:** https://github.com/Sekimosoft/business-dashboard  
 **Languages:** EN / JP toggle (default EN)
 
@@ -113,7 +119,7 @@ No database. No AI. No auth.
 
 ## 9. Data and privacy
 
-- Fictional Demo SaaS data only (`synthetic_sales.csv`)
+- Fictional demo data only (built-in sample or imported UTF-8 CSV)
 - No real customer names, emails, or revenue
 - No arbitrary formula execution
 - No external paid data sources

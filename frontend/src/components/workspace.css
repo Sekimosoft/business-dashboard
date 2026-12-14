@@ -14,4 +14,5 @@
 .filePick input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .report {grid-column:1/-1}
 .workspace .tablePanel {grid-column:1/-1}
+.workspace table {white-space:nowrap;overflow-wrap:normal}
 .dashboardRoot {grid-template-columns:minmax(0,1fr)}
