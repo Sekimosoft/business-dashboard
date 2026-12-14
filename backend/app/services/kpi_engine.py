@@ -100,8 +100,12 @@ def _channel_breakdown(rows: list[SalesRow]) -> list[ChannelBreakdownPoint]:
     return breakdown
 
 
-def get_dashboard(start_date: date, end_date: date, channel: str | None = None) -> DashboardResponse:
-    rows = load_sales_data()
+def get_dashboard(
+    start_date: date, end_date: date, channel: str | None = None,
+    *, rows: tuple[SalesRow, ...] | None = None,
+) -> DashboardResponse:
+    if rows is None:
+        rows = load_sales_data()
     current_rows = _filter_rows(rows, start_date, end_date, channel)
 
     previous_start, previous_end = previous_period_for(start_date, end_date)
@@ -124,8 +128,12 @@ def get_dashboard(start_date: date, end_date: date, channel: str | None = None) 
     )
 
 
-def get_details(start_date: date, end_date: date, channel: str | None = None) -> DetailsResponse:
-    rows = load_sales_data()
+def get_details(
+    start_date: date, end_date: date, channel: str | None = None,
+    *, rows: tuple[SalesRow, ...] | None = None,
+) -> DetailsResponse:
+    if rows is None:
+        rows = load_sales_data()
     filtered_rows = _filter_rows(rows, start_date, end_date, channel)
     detail_rows = [
         DetailRow(
