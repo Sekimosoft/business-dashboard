@@ -33,7 +33,7 @@ export function DetailTable({ rows }: DetailTableProps) {
             <tbody>
               {rows.map((row) => (
                 <tr key={`${row.date}-${row.channel}`}>
-                  <td>{new Date(row.date).toLocaleDateString(locale === "ja" ? "ja-JP" : "en-US")}</td>
+                  <td>{new Date(row.date).toLocaleDateString(locale === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC" })}</td>
                   <td>{row.channel}</td>
                   <td>{formatNumber(locale, row.leads)}</td>
                   <td>{formatNumber(locale, row.qualified)}</td>

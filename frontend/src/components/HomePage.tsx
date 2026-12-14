@@ -15,9 +15,10 @@ import { getDeltaPercent, metricsFromDashboard } from "@/lib/kpi-display";
 import type { DashboardFilters, DashboardResponse, DetailResponse, PeriodPreset } from "@/lib/types";
 
 function buildDateRange(period: PeriodPreset): Pick<DashboardFilters, "startDate" | "endDate"> {
-  const end = new Date();
-  const start = new Date();
-  start.setDate(end.getDate() - period + 1);
+  // The published synthetic CSV ends on this UTC date.
+  const end = new Date("2026-04-30T00:00:00Z");
+  const start = new Date(end);
+  start.setUTCDate(end.getUTCDate() - period + 1);
 
   return {
     startDate: start.toISOString().slice(0, 10),
@@ -108,7 +109,16 @@ export function HomePage() {
           <LanguageToggle />
         </div>
       </header>
+        {locale === "en" && (
+          <aside className="demoGuide" aria-label="Sample instructions">
+            <strong>Synthetic sales data · Sample period ends April 30, 2026.</strong>
+            <p>Try it in 3 steps · No sign-up required</p>
+            <ol><li>Compare 30 days with the prior period.</li><li>Switch to 7 days.</li><li>Select a channel to inspect individual rows.</li></ol>
+            <div role="status">{loading ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only."}</div>
+          </aside>
+        )}
 
+      <p style={{ margin: "12px 0" }}>{filters.startDate} – {filters.endDate} · USD</p>
       <PeriodFilter
         selectedPeriod={period}
         onPeriodChange={setPeriod}
@@ -151,6 +161,15 @@ export function HomePage() {
           <DetailTable rows={details?.rows ?? []} />
         </div>
       ) : null}
+
+        {locale === "en" && (
+          <nav className="demoLinks" aria-label="Project resources">
+            <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
+            <a href="https://github.com/Sekimosoft/business-dashboard">GitHub</a>
+            <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
+            <a href="https://sekimosoft.com/contact">Discuss Your Project</a>
+          </nav>
+        )}
     </main>
   );
 }

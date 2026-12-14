@@ -5,7 +5,11 @@
   DetailResponse,
 } from "@/lib/types";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const configured = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+// Retire the original misspelled Render build argument. Preserve custom and local origins.
+const BASE_URL = configured === "https://business-dashboard-api-zwiix.onrender.com"
+  ? "https://business-dashboard-api-zwix.onrender.com"
+  : configured || "http://localhost:8000";
 
 function toQuery(filters: DashboardFilters): string {
   const params = new URLSearchParams({
@@ -20,7 +24,6 @@ function toQuery(filters: DashboardFilters): string {
 
 async function fetchJson<T>(path: string): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
     cache: "no-store",
   });
 

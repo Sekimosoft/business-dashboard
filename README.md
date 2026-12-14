@@ -1,5 +1,15 @@
 # Business Performance Dashboard
 
+### English walkthrough
+
+[Open the sample](https://business-dashboard-web.onrender.com/) · Synthetic sales data · Sample period ends April 30, 2026.
+
+1. Compare 30 days with the prior period.
+2. Switch to 7 days.
+3. Select a channel to inspect individual rows.
+
+Use fictional data only. On a cold start, wait for the service to wake up and retry once. No sign-up required. The date filters use the last fixture date, independent of the device clock. The public build uses https://business-dashboard-api-zwix.onrender.com.
+
 **See whether lead flow and revenue are improving — and where to focus next.**
 
 A portfolio demo by [Sekimosoft](https://sekimosoft.com) from the BizDXAI platform.
@@ -33,7 +43,7 @@ Spreadsheets hide change. This demo shows **KPI modeling + period comparison + d
 
 ## 3. Live demo
 
-**URL:** _(Deploy via Render Blueprint — see render.yaml)_
+**URL:** https://business-dashboard-web.onrender.com/
 
 **Run locally:**
 
