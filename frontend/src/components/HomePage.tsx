@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChannelBreakdown } from "@/components/ChannelBreakdown";
@@ -167,7 +167,7 @@ export function HomePage() {
             <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
             <a href="https://github.com/Sekimosoft/business-dashboard">GitHub</a>
             <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
-            <a href="https://sekimosoft.com/contact">Discuss Your Project</a>
+            <a href="https://sekimosoft.com/contact/project">Discuss Your Project</a>
           </nav>
         )}
     </main>
