@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChannelBreakdown } from "@/components/ChannelBreakdown";
+import { SalesWorkspace } from "@/components/SalesWorkspace";
 import { DetailTable } from "@/components/DetailTable";
 import { InsightPanel } from "@/components/InsightPanel";
 import { KpiSummaryCards } from "@/components/KpiSummaryCards";
@@ -28,6 +29,7 @@ function buildDateRange(period: PeriodPreset): Pick<DashboardFilters, "startDate
 
 export function HomePage() {
   const { locale } = useLocale();
+  const [workspace, setWorkspace] = useState(false);
   const [period, setPeriod] = useState<PeriodPreset>(30);
   const [channel, setChannel] = useState<string | undefined>(undefined);
 
@@ -103,12 +105,17 @@ export function HomePage() {
           <p>{t(locale, "subtitle")}</p>
         </div>
         <div className="headerActions">
-          <button type="button" className="mini" onClick={() => void loadData()}>
+          {!(workspace && locale === "en") && <button type="button" className="mini" onClick={() => void loadData()}>
             {t(locale, "refresh")}
-          </button>
+          </button>}
           <LanguageToggle />
         </div>
       </header>
+      {locale === "en" && <nav className="dataActions" aria-label="Data source">
+        <button type="button" aria-pressed={!workspace} onClick={() => setWorkspace(false)}>Sample dashboard</button>
+        <button type="button" aria-pressed={workspace} onClick={() => setWorkspace(true)}>CSV workspace</button>
+      </nav>}
+      {workspace && locale === "en" ? <SalesWorkspace /> : <>
         {locale === "en" && (
           <aside className="demoGuide" aria-label="Sample instructions">
             <strong>Synthetic sales data · Sample period ends April 30, 2026.</strong>
@@ -162,6 +169,7 @@ export function HomePage() {
         </div>
       ) : null}
 
+      </>}
         {locale === "en" && (
           <nav className="demoLinks" aria-label="Project resources">
             <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>

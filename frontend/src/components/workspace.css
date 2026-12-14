@@ -1,0 +1,17 @@
+.workspace {display:grid;gap:16px;min-width:0;overflow-wrap:anywhere}
+.workspace > *, .workspace .analyticsGrid > * {min-width:0}
+.workspace p {color:var(--text-secondary);line-height:1.55}
+.workspace [role=status] {margin-top:12px;color:#86e3da}
+.dataActions {display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.workspace .dataActions {margin:10px 0}
+.dataActions button,.filePick,.report input {padding:10px 14px;background:var(--panel-elevated);color:var(--text-primary);border:1px solid #486273;border-radius:9px;font:inherit;max-width:100%;overflow-wrap:anywhere}
+.dataActions button,.filePick {cursor:pointer}
+.dataActions button[aria-pressed=true],.filePick {background:#86e3da;color:#0b1216;font-weight:600}
+.dataActions button:disabled {opacity:.65;cursor:default}
+.dataActions a {color:#86e3da}
+.filePick {position:relative;overflow:hidden}
+.filePick:focus-within {outline:2px solid white}
+.filePick input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.report {grid-column:1/-1}
+.workspace .tablePanel {grid-column:1/-1}
+.dashboardRoot {grid-template-columns:minmax(0,1fr)}

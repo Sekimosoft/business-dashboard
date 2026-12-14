@@ -48,3 +48,16 @@ export async function getChannels(): Promise<string[]> {
   const response = await fetchJson<ChannelsResponse>(`/api/v1/channels`);
   return response.channels;
 }
+
+export async function importSales(path: string, csv: string) {
+  const response = await fetch(BASE_URL + "/api/v1/imports/" + path, {
+    method: "POST",
+    headers: { "Content-Type": "text/csv" },
+    body: csv,
+  });
+  if (!response.ok) {
+    const reason = await response.json().catch(() => null);
+    throw new Error(reason?.detail?.error || "Unable to process CSV. Check the file and try again.");
+  }
+  return response;
+}
