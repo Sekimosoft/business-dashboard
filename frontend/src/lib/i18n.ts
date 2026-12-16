@@ -1,4 +1,4 @@
-﻿export type Locale = "en" | "ja";
+export type Locale = "en" | "ja";
 
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -107,7 +107,14 @@ export function formatPercent(locale: Locale, value: number): string {
 export function formatCurrency(locale: Locale, value: number): string {
   return new Intl.NumberFormat(locale === "ja" ? "ja-JP" : "en-US", {
     style: "currency",
-    currency: locale === "ja" ? "JPY" : "USD",
+    currency: "USD",
+    currencyDisplay: locale === "ja" ? "code" : "symbol",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+// Only sample fixtures have a fixed set of channels. Imported CSV values are user data.
+const channelLabels:Record<string,string> = { organic:"自然流入", paid:"広告", partner:"提携先", referral:"紹介" };
+export function sampleChannel(locale:Locale,key:string){
+  return locale === "ja" && Object.prototype.hasOwnProperty.call(channelLabels,key) ? channelLabels[key] : key;
 }

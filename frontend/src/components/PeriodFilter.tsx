@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { t } from "@/lib/i18n";
+import { sampleChannel, t } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import type { PeriodPreset } from "@/lib/types";
 
@@ -54,7 +54,7 @@ export function PeriodFilter({
           <option value="">{t(locale, "allChannels")}</option>
           {channels.map((channel) => (
             <option key={channel} value={channel}>
-              {channel}
+              {sampleChannel(locale, channel)}
             </option>
           ))}
         </select>

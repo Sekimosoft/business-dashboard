@@ -99,7 +99,7 @@ export function SalesWorkspace() {
       <div className="analyticsGrid">
         <KpiSummaryCards kpis={preview.summary.kpis} showComparison={false} />
         <TrendChart points={preview.summary.trend} />
-        <ChannelBreakdown channels={preview.summary.channelBreakdown} activeChannel={query}
+        <ChannelBreakdown imported channels={preview.summary.channelBreakdown} activeChannel={query}
           onChannelSelect={value => setQuery(value ?? "")} />
         <div className="dataActions report">
           <input type="search" aria-label={tr("Search details")} placeholder={tr("Channel or YYYY-MM-DD")}
@@ -107,7 +107,7 @@ export function SalesWorkspace() {
           <span>{rows.length} {tr("matching rows")}</span>
           <button disabled={busy || !rows.length} onClick={() => run(download)}>{tr("Export CSV")}</button>
         </div>
-        <DetailTable rows={rows} />
+        <DetailTable imported rows={rows} />
       </div>
     </>}
   </div>;

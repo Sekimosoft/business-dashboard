@@ -1,16 +1,17 @@
-﻿"use client";
+"use client";
 
-import { formatCurrency, formatNumber, t } from "@/lib/i18n";
+import { sampleChannel, formatCurrency, formatNumber, t } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import type { ChannelBreakdownPoint } from "@/lib/types";
 
 type ChannelBreakdownProps = {
+  imported?: boolean;
   channels: ChannelBreakdownPoint[];
   activeChannel?: string;
   onChannelSelect: (channel?: string) => void;
 };
 
-export function ChannelBreakdown({ channels, activeChannel, onChannelSelect }: ChannelBreakdownProps) {
+export function ChannelBreakdown({ imported, channels, activeChannel, onChannelSelect }: ChannelBreakdownProps) {
   const { locale } = useLocale();
 
   if (channels.length === 0) {
@@ -49,7 +50,7 @@ export function ChannelBreakdown({ channels, activeChannel, onChannelSelect }: C
               key={item.channel}
               onClick={() => onChannelSelect(item.channel)}
             >
-              <span className="channelName">{item.channel}</span>
+              <span className="channelName">{imported ? item.channel : sampleChannel(locale, item.channel)}</span>
               <span className="barTrack">
                 <span className="barFill" style={{ width: `${Math.max(width, 8)}%` }} />
               </span>

@@ -1,14 +1,15 @@
-﻿"use client";
+"use client";
 
-import { formatCurrency, formatNumber, formatPercent, t } from "@/lib/i18n";
+import { sampleChannel, formatCurrency, formatNumber, formatPercent, t } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import type { DetailRow } from "@/lib/types";
 
 type DetailTableProps = {
+  imported?: boolean;
   rows: DetailRow[];
 };
 
-export function DetailTable({ rows }: DetailTableProps) {
+export function DetailTable({ imported, rows }: DetailTableProps) {
   const { locale } = useLocale();
 
   return (
@@ -34,7 +35,7 @@ export function DetailTable({ rows }: DetailTableProps) {
               {rows.map((row) => (
                 <tr key={`${row.date}-${row.channel}`}>
                   <td>{new Date(row.date).toLocaleDateString(locale === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC" })}</td>
-                  <td>{row.channel}</td>
+                  <td>{imported ? row.channel : sampleChannel(locale, row.channel)}</td>
                   <td>{formatNumber(locale, row.leads)}</td>
                   <td>{formatNumber(locale, row.qualified)}</td>
                   <td>{formatNumber(locale, row.won)}</td>

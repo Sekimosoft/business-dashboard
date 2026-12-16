@@ -93,7 +93,7 @@ export function HomePage() {
     if (!paid) return undefined;
 
     if (locale === "ja") {
-      return `Paid チャネル: リード ${paid.leads}件。全体リードは前期間比 ${Math.abs(leadsDelta * 100).toFixed(1)}% ${leadsDelta >= 0 ? "増" : "減"} — 広告費効率を確認してください。`;
+      return `広告チャネル： リード ${paid.leads}件。全体リードは前期間比 ${Math.abs(leadsDelta * 100).toFixed(1)}% ${leadsDelta >= 0 ? "増" : "減"} — 広告費効率を確認してください。`;
     }
 
     return `Paid channel: ${paid.leads} leads. Overall leads ${Math.abs(leadsDelta * 100).toFixed(1)}% ${leadsDelta >= 0 ? "up" : "down"} vs prior period — review spend efficiency.`;
