@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
 import type { ReactNode } from "react";
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useEffect, useState } from "react";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n";
 
 type LocaleContextValue = {
@@ -14,8 +14,13 @@ const LocaleContext = createContext<LocaleContextValue | undefined>(undefined);
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(DEFAULT_LOCALE);
 
-  const value = useMemo(() => ({ locale, setLocale }), [locale]);
+  useEffect(()=>{
+    const lang=new URLSearchParams(location.search).get("lang");
+    if(isLocale(lang ?? "")) setLocale(lang as Locale);
+  }, []);
+  const value = useMemo(() => ({ locale, setLocale(next:Locale){setLocale(next);const url=new URL(window.location.href); url.searchParams.set("lang",next); window.history.replaceState(window.history.state,"",url);} }), [locale]);
 
+  useEffect(()=>{document.documentElement.lang=locale},[locale]);
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 

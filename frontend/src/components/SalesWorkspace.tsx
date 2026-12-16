@@ -1,5 +1,6 @@
 "use client";
 
+import {useCopy} from "@/lib/workspace-ja";
 import { useEffect, useState } from "react";
 import { importSales } from "@/lib/api";
 import { datasets, type Dataset } from "@/lib/datasets";
@@ -13,6 +14,7 @@ import "./workspace.css";
 type Preview = { file: Dataset; summary: DashboardResponse; details: DetailResponse };
 
 export function SalesWorkspace() {
+  const tr=useCopy();
   const [saved, setSaved] = useState<Dataset[]>([]);
   const [preview, setPreview] = useState<Preview>();
   const [query, setQuery] = useState("");
@@ -55,10 +57,10 @@ export function SalesWorkspace() {
 
   return <div className="workspace">
     <section className="panel">
-      <h2>Sales datasets</h2>
-      <p>Use fictional sales data only. CSV files go to the demo API for calculations. Saved datasets stay in this browser until deleted or site data is cleared.</p>
+      <h2>{tr("Sales datasets")}</h2>
+      <p>{tr("Use fictional sales data only. CSV files go to the demo API for calculations. Saved datasets stay in this browser until deleted or site data is cleared.")}</p>
       <div className="dataActions">
-        <label className="filePick">Import CSV<input type="file" accept=".csv,text/csv" disabled={busy}
+        <label className="filePick">{tr("Import CSV")}<input type="file" accept=".csv,text/csv" disabled={busy}
           onChange={event => {
             const file = event.target.files?.[0];
             event.target.value = "";
@@ -68,31 +70,31 @@ export function SalesWorkspace() {
               await open({id:crypto.randomUUID(),name:file.name,csv});
             });
           }}/></label>
-        <a href="/example-sales.csv" download>Download example CSV</a>
+        <a href="/example-sales.csv" download>{tr("Download example CSV")}</a>
       </div>
-      <p>UTF-8 · USD · one row per date and channel</p>
+      <p>{tr("UTF-8 · USD · one row per date and channel")}</p>
       <code>date,<wbr/>channel,<wbr/>leads,<wbr/>qualified,<wbr/>won,<wbr/>revenue</code>
-      <div role="status">{busy ? "Processing…" : status}</div>
-      {saved.length > 0 && <h3>Saved in this browser</h3>}
+      <div role="status">{tr(busy ? "Processing…" : status)}</div>
+      {saved.length > 0 && <h3>{tr("Saved in this browser")}</h3>}
       {saved.map(item => <div className="dataActions" key={item.id}>
         <button disabled={busy} onClick={() => run(() => open(item))}>{item.name}</button>
         <button disabled={busy} onClick={() => {
-          if (window.confirm("Delete " + item.name + " from this browser?")) void run(async () => {
+          if (window.confirm(tr("Delete")+" "+item.name+" "+tr("from this browser?"))) void run(async () => {
             setSaved(await datasets(item.id));
             if (preview?.file.id === item.id) setPreview(undefined);
             setStatus("Dataset deleted.");
           });
-        }}>Delete</button>
+        }}>{tr("Delete")}</button>
       </div>)}
     </section>
     {preview && <>
       <div className="dataActions">
         <strong>{preview.file.name}</strong>
-        <span>{preview.summary.startDate} – {preview.summary.endDate} · USD</span>
+        <span>{preview.summary.startDate} – {preview.summary.endDate} {tr("· USD")}</span>
         <button disabled={busy || savedFile} onClick={() => run(async () => {
           setSaved(await datasets(preview.file));
           setStatus("Saved in this browser.");
-        })}>{savedFile ? "Saved" : "Save dataset"}</button>
+        })}>{tr(savedFile ? "Saved" : "Save dataset")}</button>
       </div>
       <div className="analyticsGrid">
         <KpiSummaryCards kpis={preview.summary.kpis} showComparison={false} />
@@ -100,10 +102,10 @@ export function SalesWorkspace() {
         <ChannelBreakdown channels={preview.summary.channelBreakdown} activeChannel={query}
           onChannelSelect={value => setQuery(value ?? "")} />
         <div className="dataActions report">
-          <input type="search" aria-label="Search details" placeholder="Channel or YYYY-MM-DD"
+          <input type="search" aria-label={tr("Search details")} placeholder={tr("Channel or YYYY-MM-DD")}
             value={query} onChange={event => setQuery(event.target.value)} />
-          <span>{rows.length} matching rows</span>
-          <button disabled={busy || !rows.length} onClick={() => run(download)}>Export CSV</button>
+          <span>{rows.length} {tr("matching rows")}</span>
+          <button disabled={busy || !rows.length} onClick={() => run(download)}>{tr("Export CSV")}</button>
         </div>
         <DetailTable rows={rows} />
       </div>

@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import {useCopy} from "@/lib/workspace-ja";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChannelBreakdown } from "@/components/ChannelBreakdown";
 import { SalesWorkspace } from "@/components/SalesWorkspace";
@@ -28,6 +29,7 @@ function buildDateRange(period: PeriodPreset): Pick<DashboardFilters, "startDate
 }
 
 export function HomePage() {
+  const tr=useCopy();
   const { locale } = useLocale();
   const [workspace, setWorkspace] = useState(false);
   const [period, setPeriod] = useState<PeriodPreset>(30);
@@ -105,27 +107,27 @@ export function HomePage() {
           <p>{t(locale, "subtitle")}</p>
         </div>
         <div className="headerActions">
-          {!(workspace && locale === "en") && <button type="button" className="mini" onClick={() => void loadData()}>
+          {!(workspace) && <button type="button" className="mini" onClick={() => void loadData()}>
             {t(locale, "refresh")}
           </button>}
           <LanguageToggle />
         </div>
       </header>
-      {locale === "en" && <nav className="dataActions" aria-label="Data source">
-        <button type="button" aria-pressed={!workspace} onClick={() => setWorkspace(false)}>Sample dashboard</button>
-        <button type="button" aria-pressed={workspace} onClick={() => setWorkspace(true)}>CSV workspace</button>
+      {<nav className="dataActions" aria-label={tr("Data source")}>
+        <button type="button" aria-pressed={!workspace} onClick={() => setWorkspace(false)}>{tr("Sample dashboard")}</button>
+        <button type="button" aria-pressed={workspace} onClick={() => setWorkspace(true)}>{tr("CSV workspace")}</button>
       </nav>}
-      {workspace && locale === "en" ? <SalesWorkspace /> : <>
-        {locale === "en" && (
-          <aside className="demoGuide" aria-label="Sample instructions">
-            <strong>Synthetic sales data · Sample period ends April 30, 2026.</strong>
-            <p>Try it in 3 steps · No sign-up required</p>
-            <ol><li>Compare 30 days with the prior period.</li><li>Switch to 7 days.</li><li>Select a channel to inspect individual rows.</li></ol>
-            <div role="status">{loading ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only."}</div>
+      {workspace ? <SalesWorkspace /> : <>
+        {(
+          <aside className="demoGuide" aria-label={tr("Sample instructions")}>
+            <strong>{tr("Synthetic sales data · Sample period ends April 30, 2026.")}</strong>
+            <p>{tr("Try it in 3 steps · No sign-up required")}</p>
+            <ol><li>{tr("Compare 30 days with the prior period.")}</li><li>{tr("Switch to 7 days.")}</li><li>{tr("Select a channel to inspect individual rows.")}</li></ol>
+            <div role="status">{tr(loading ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only.")}</div>
           </aside>
         )}
 
-      <p style={{ margin: "12px 0" }}>{filters.startDate} – {filters.endDate} · USD</p>
+      <p style={{ margin: "12px 0" }}>{filters.startDate} – {filters.endDate} {tr("· USD")}</p>
       <PeriodFilter
         selectedPeriod={period}
         onPeriodChange={setPeriod}
@@ -144,7 +146,7 @@ export function HomePage() {
         <section className="panel statePanel error">
           <h2>{t(locale, "errorTitle")}</h2>
           <p>{t(locale, "errorBody")}</p>
-          <code>{error}</code>
+          <code>{tr(error)}</code>
         </section>
       ) : null}
 
@@ -170,12 +172,12 @@ export function HomePage() {
       ) : null}
 
       </>}
-        {locale === "en" && (
-          <nav className="demoLinks" aria-label="Project resources">
-            <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
+        {(
+          <nav className="demoLinks" aria-label={tr("Project resources")}>
+            <span>{tr("Technology Stack · Next.js, TypeScript, Python, FastAPI")}</span>
             <a href="https://github.com/Sekimosoft/business-dashboard">GitHub</a>
-            <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
-            <a href="https://sekimosoft.com/contact/project">Discuss Your Project</a>
+            <a href={locale==="ja"?"https://sekimosoft.com/ja":"https://sekimosoft.com/"}>{tr("Back to Sekimosoft")}</a>
+            <a href={locale==="ja"?"https://sekimosoft.com/ja/contact/project":"https://sekimosoft.com/contact/project"}>{tr("Discuss Your Project")}</a>
           </nav>
         )}
     </main>
