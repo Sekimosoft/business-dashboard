@@ -117,6 +117,7 @@ export function translate(text:string):string{
  if(key.startsWith("Missing or invalid:"))return key.replace("Missing or invalid:", "未入力または無効：");
  if(key.endsWith(" must be numeric"))return key.replace(" must be numeric","は数値で入力してください");
 
+ if(/^(Unexpected token|Unexpected end of JSON|Failed to execute .json.|Load failed|NetworkError)/i.test(key))return "サーバーの応答を読み取れませんでした。再試行してください。";
  if(key==="Failed to fetch"||key==="Network Error")return "通信できませんでした。接続を確認して再試行してください。";
  if(key==="Unknown error")return "予期しないエラーが発生しました。";
  if(key.startsWith("Invalid event "))return key.split(" ")[2]+" イベントにeventId、対応するeventType、payloadオブジェクトが必要です。取込は行いませんでした。";

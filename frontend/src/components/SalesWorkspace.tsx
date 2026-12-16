@@ -1,5 +1,6 @@
 "use client";
 
+import {useLocale} from "@/lib/locale-context";
 import {useCopy} from "@/lib/workspace-ja";
 import { useEffect, useState } from "react";
 import { importSales } from "@/lib/api";
@@ -15,6 +16,7 @@ type Preview = { file: Dataset; summary: DashboardResponse; details: DetailRespo
 
 export function SalesWorkspace() {
   const tr=useCopy();
+  const {locale}=useLocale();
   const [saved, setSaved] = useState<Dataset[]>([]);
   const [preview, setPreview] = useState<Preview>();
   const [query, setQuery] = useState("");
@@ -29,7 +31,9 @@ export function SalesWorkspace() {
     setBusy(true);
     setStatus("");
     try { await action(); }
-    catch (error) { setStatus(error instanceof Error ? error.message : "Please try again."); }
+    catch (error) { setStatus(error instanceof DOMException && error.name !== "EncodingError"
+      ? "Browser storage is unavailable. You can still preview a CSV."
+      : error instanceof Error ? error.message : "Please try again."); }
     finally { setBusy(false); }
   }
 
@@ -79,7 +83,7 @@ export function SalesWorkspace() {
       {saved.map(item => <div className="dataActions" key={item.id}>
         <button disabled={busy} onClick={() => run(() => open(item))}>{item.name}</button>
         <button disabled={busy} onClick={() => {
-          if (window.confirm(tr("Delete")+" "+item.name+" "+tr("from this browser?"))) void run(async () => {
+          if (window.confirm(locale==="ja" ? item.name+" をこのブラウザから削除しますか？" : "Delete "+item.name+" from this browser?")) void run(async () => {
             setSaved(await datasets(item.id));
             if (preview?.file.id === item.id) setPreview(undefined);
             setStatus("Dataset deleted.");

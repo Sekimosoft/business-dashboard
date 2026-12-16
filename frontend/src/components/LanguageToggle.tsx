@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
@@ -12,7 +12,7 @@ export function LanguageToggle() {
   };
 
   return (
-    <div className="languageToggle" role="group" aria-label="language switch">
+    <div className="languageToggle" role="group" aria-label={locale === "ja" ? "言語の切り替え" : "language switch"}>
       <button
         type="button"
         className={locale === "en" ? "active" : ""}
