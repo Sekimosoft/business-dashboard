@@ -1,5 +1,6 @@
 "use client";
 
+import { PilotInvite } from "@/components/PilotInvite";
 import {useCopy} from "@/lib/workspace-ja";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChannelBreakdown } from "@/components/ChannelBreakdown";
@@ -180,6 +181,7 @@ export function HomePage() {
             <a href={locale==="ja"?"https://sekimosoft.com/ja/contact/project":"https://sekimosoft.com/contact/project"}>{tr("Discuss Your Project")}</a>
           </nav>
         )}
+    <PilotInvite />
     </main>
   );
 }
